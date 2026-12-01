@@ -1,0 +1,30 @@
+package com.fastvisual.modules.impl.world;
+
+import com.fastvisual.modules.Category;
+import com.fastvisual.modules.VisualModule;
+import net.minecraft.client.MinecraftClient;
+
+public class FullBright extends VisualModule {
+    private double prevGamma = 1.0;
+
+    public FullBright() {
+        super("FullBright", "Максимальная яркость", Category.WORLD);
+    }
+
+    @Override
+    public void onEnable() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.options != null) {
+            prevGamma = mc.options.getGamma().getValue();
+            mc.options.getGamma().setValue(16.0);
+        }
+    }
+
+    @Override
+    public void onDisable() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.options != null) {
+            mc.options.getGamma().setValue(prevGamma);
+        }
+    }
+}
